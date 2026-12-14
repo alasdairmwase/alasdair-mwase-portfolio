@@ -228,3 +228,10 @@ button, input, textarea { font: inherit; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Real project images */
+.work-image.has-image { aspect-ratio: 4 / 5; padding: 0; background: #d5d5cf; }
+.work-image.has-image::before, .work-image.has-image::after, .work-image.has-image > strong { display: none; }
+.work-image.has-image > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .6s; }
+.work-card:hover .work-image.has-image > img { transform: scale(1.03); }
+.work-image.has-image > span { position: absolute; left: 14px; top: 14px; background: var(--paper, #f2f2ef); padding: 6px 9px; }
