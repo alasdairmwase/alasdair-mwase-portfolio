@@ -263,3 +263,29 @@ button, input, textarea { font: inherit; }
   .bundle-row { grid-template-columns: repeat(2, 1fr); }
   .bundle-row div { border-bottom: 1px solid var(--line, #c9c9c3); }
 }
+
+/* Project pages */
+.work-link { display: block; color: inherit; text-decoration: none; }
+.work-card:hover .work-meta h2 { text-decoration: underline; text-underline-offset: 4px; }
+.work-card[data-category~="design"] {}
+.project-hero .eyebrow a { color: inherit; }
+.project-meta { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 30px; border-top: 1px solid var(--line, #c9c9c3); border-bottom: 1px solid var(--line, #c9c9c3); padding: 26px 0; }
+.project-meta p { margin: 10px 0 0; font-size: 17px; letter-spacing: -.03em; }
+.project-meta ul { list-style: none; margin: 10px 0 0; padding: 0; columns: 2; column-gap: 24px; }
+.project-meta li { font-size: 15px; padding: 4px 0; }
+.gallery { columns: 3 280px; column-gap: 16px; margin-top: 22px; }
+.gallery-item { display: block; margin: 0 0 16px; break-inside: avoid; overflow: hidden; background: #ddddd7; cursor: zoom-in; }
+.gallery-item img { display: block; width: 100%; height: auto; transition: transform .5s; }
+.gallery-item:hover img { transform: scale(1.03); }
+.next-link { color: inherit; text-decoration: none; }
+.next-link:hover { text-decoration: underline; text-underline-offset: 8px; }
+.portrait-photo { width: 100%; height: auto; display: block; filter: grayscale(.15); }
+.lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(12,12,12,.94); display: none; align-items: center; justify-content: center; }
+.lightbox.is-open { display: flex; }
+.lightbox img { max-width: 92vw; max-height: 88vh; object-fit: contain; }
+.lightbox button { position: absolute; background: none; border: 0; color: #fff; font: 500 13px/1 var(--mono, monospace); letter-spacing: .08em; cursor: pointer; padding: 14px; }
+.lightbox .lb-close { top: 12px; right: 12px; }
+.lightbox .lb-prev { left: 8px; top: 50%; transform: translateY(-50%); font-size: 28px; }
+.lightbox .lb-next { right: 8px; top: 50%; transform: translateY(-50%); font-size: 28px; }
+.lightbox .lb-count { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); color: #bbb; font: 11px var(--mono, monospace); }
+@media (max-width: 860px) { .project-meta { grid-template-columns: 1fr; } .project-meta ul { columns: 1; } }

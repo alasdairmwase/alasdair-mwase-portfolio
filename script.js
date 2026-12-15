@@ -90,3 +90,31 @@
     window.location.href = mailto;
   });
 })();
+
+// Gallery lightbox on project pages.
+(() => {
+  const items = Array.from(document.querySelectorAll(".gallery-item"));
+  if (!items.length) return;
+  const box = document.createElement("div");
+  box.className = "lightbox";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.innerHTML = '<button class="lb-close" type="button" aria-label="Close">CLOSE ✕</button><button class="lb-prev" type="button" aria-label="Previous">←</button><img alt=""><button class="lb-next" type="button" aria-label="Next">→</button><span class="lb-count"></span>';
+  document.body.appendChild(box);
+  const img = box.querySelector("img"), count = box.querySelector(".lb-count");
+  let i = 0;
+  const show = (n) => { i = (n + items.length) % items.length; img.src = items[i].getAttribute("href"); img.alt = items[i].querySelector("img").alt; count.textContent = (i + 1) + " / " + items.length; };
+  const open = (n) => { show(n); box.classList.add("is-open"); document.body.style.overflow = "hidden"; };
+  const close = () => { box.classList.remove("is-open"); document.body.style.overflow = ""; };
+  items.forEach((a, n) => a.addEventListener("click", (e) => { e.preventDefault(); open(n); }));
+  box.querySelector(".lb-close").addEventListener("click", close);
+  box.querySelector(".lb-prev").addEventListener("click", () => show(i - 1));
+  box.querySelector(".lb-next").addEventListener("click", () => show(i + 1));
+  box.addEventListener("click", (e) => { if (e.target === box) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (!box.classList.contains("is-open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(i - 1);
+    if (e.key === "ArrowRight") show(i + 1);
+  });
+})();
