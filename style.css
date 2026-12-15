@@ -289,3 +289,10 @@ button, input, textarea { font: inherit; }
 .lightbox .lb-next { right: 8px; top: 50%; transform: translateY(-50%); font-size: 28px; }
 .lightbox .lb-count { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); color: #bbb; font: 11px var(--mono, monospace); }
 @media (max-width: 860px) { .project-meta { grid-template-columns: 1fr; } .project-meta ul { columns: 1; } }
+
+/* Portrait */
+.portrait-photo { filter: none; mix-blend-mode: multiply; }
+.hero > *:not(.hero-portrait) { position: relative; z-index: 1; }
+.hero .hero-stamp, .hero .hero-index { position: absolute; }
+.hero-portrait { position: absolute; right: 9%; bottom: 0; width: clamp(240px, 31vw, 430px); height: auto; mix-blend-mode: multiply; z-index: 0; pointer-events: none; }
+@media (max-width: 760px) { .hero-portrait { position: relative; right: auto; bottom: auto; align-self: flex-end; width: 72vw; margin: 28px -18px -80px 0; } }
