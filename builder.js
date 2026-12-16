@@ -7,11 +7,11 @@
 
   // price: number (MWK) or null = quote. from: true = "from" price. qty: allow quantity.
   var CATALOGUE = [
-    { id: "design", title: "Graphic design", sub: "Single designs for individuals, startups and small businesses", type: "multi", items: [
-      { id: "flyer", name: "Flyer or poster", price: 15000, from: true, qty: true },
-      { id: "social", name: "Social media graphic", price: 8000, from: true, qty: true },
-      { id: "banner", name: "Banner design", price: 20000, from: true, qty: true },
-      { id: "bcard", name: "Business card", price: 15000, from: true, qty: true },
+    { id: "design", title: "Graphic design", sub: "Mix any designs and the bundle price applies automatically", bundleTable: true, type: "multi", items: [
+      { id: "flyer", bundle: true, name: "Flyer or poster", price: 15000, from: true, qty: true },
+      { id: "social", bundle: true, name: "Social media graphic", price: 8000, from: true, qty: true },
+      { id: "banner", bundle: true, name: "Banner design", price: 20000, from: true, qty: true },
+      { id: "bcard", bundle: true, name: "Business card", price: 15000, from: true, qty: true },
       { id: "cv", name: "CV / resume", price: 10000 },
       { id: "linkedin", name: "LinkedIn profile optimisation", price: 15000 }
     ]},
@@ -72,6 +72,15 @@
   ];
   var ANCHOR = { design: "cat-design", brand: "cat-brand", social: "cat-social", photo: "cat-photo", partner: "cat-partner" };
 
+  var PACKS = [[1, 15000], [2, 28000], [3, 40000], [5, 60000], [10, 110000]];
+  function bundlePrice(n) { // cheapest mix of packs covering exactly n designs
+    var best = [0];
+    for (var i = 1; i <= n; i++) { best[i] = Infinity; PACKS.forEach(function (p) { if (p[0] <= i) best[i] = Math.min(best[i], best[i - p[0]] + p[1]); }); }
+    return best[n];
+  }
+  function bundleSplit(n) { var out = [], i = n; var best = [0], pick = [0];
+    for (var k = 1; k <= n; k++) { best[k] = Infinity; PACKS.forEach(function (p) { if (p[0] <= k && best[k - p[0]] + p[1] < best[k]) { best[k] = best[k - p[0]] + p[1]; pick[k] = p[0]; } }); }
+    while (i > 0) { out.push(pick[i]); i -= pick[i]; } return out; }
   var state = { picked: {}, single: { speed: "standard" }, weekend: false };
   var fmt = function (n) { return "MWK " + Math.round(n).toLocaleString("en-US"); };
   var $ = function (id) { return document.getElementById(id); };
@@ -94,7 +103,9 @@
         '<span class="opt-tick" aria-hidden="true">✓</span></label>';
     });
     if (cat.id === "speed") html += '<label class="opt opt-weekend"><input type="checkbox" id="weekend"><span class="opt-name">Weekend or holiday delivery</span><span class="opt-price">+50%</span><span class="opt-tick" aria-hidden="true">✓</span></label>';
-    html += "</div></section>";
+    html += "</div>";
+    if (cat.bundleTable) html += '<div class="bundle-box"><div class="bundle-tiers">' + PACKS.map(function (p) { return '<span data-n="' + p[0] + '"><b>' + p[0] + (p[0] > 1 ? " designs" : " design") + "</b>MWK " + p[1].toLocaleString("en-US") + "</span>"; }).join("") + '</div><p class="bundle-hint" id="bundleHint">Pick flyers, posters, banners, business cards or social graphics. Bundle discounts apply automatically.</p></div>';
+    html += "</section>";
   });
   root.innerHTML = html;
 
@@ -133,10 +144,16 @@
   // ---------- totals + message ----------
   function lines() {
     var out = [];
+    var bNames = [], bCount = 0, bIndiv = 0;
     Object.keys(state.picked).forEach(function (k) {
       var p = k.split(":"), f = find(p[0], p[1]), n = state.picked[k];
+      if (f.it.bundle) { bNames.push(f.it.name + (n > 1 ? " ×" + n : "")); bCount += n; bIndiv += f.it.price * n; return; }
       out.push({ name: f.it.name + (n > 1 ? " ×" + n : ""), price: f.it.price === null ? null : f.it.price * n, from: f.it.from, monthly: false });
     });
+    if (bCount) {
+      var bp = bundlePrice(bCount), use = Math.min(bp, bIndiv), saved = bIndiv - use;
+      out.unshift({ name: (bCount > 1 ? "Design bundle: " + bCount + " designs" : "1 design") + " (" + bNames.join(", ") + ")" + (saved > 0 ? " — you save " + fmt(saved) : ""), price: use, from: true, monthly: false, bundle: true, count: bCount, saved: saved });
+    }
     ["social", "partner"].forEach(function (c) {
       if (state.single[c]) { var f = find(c, state.single[c]); out.push({ name: (c === "social" ? "Social media — " : "") + f.it.name + " package", price: f.it.price, monthly: true }); }
     });
@@ -160,6 +177,13 @@
     $("sumNote").textContent = T.quotes ? T.quotes + " item" + (T.quotes > 1 ? "s" : "") + " quoted after a quick chat. Final price confirmed by Ronn." : "Final price confirmed by Ronn after a quick chat.";
     $("barTotal").textContent = T.monthly && !T.base ? fmt(T.monthly) + "/mo" : (T.from ? "from " : "") + fmt(T.once);
     $("barCount").textContent = T.L.length;
+    var bl = T.L.filter(function (l) { return l.bundle; })[0], n = bl ? bl.count : 0, hint = $("bundleHint");
+    if (hint) {
+      var next = PACKS.filter(function (p) { return p[0] > n; })[0];
+      hint.innerHTML = !n ? "Pick flyers, posters, banners, business cards or social graphics. Bundle discounts apply automatically."
+        : "<b>" + n + " design" + (n > 1 ? "s" : "") + " selected: " + fmt(bl.price) + "</b>" + (bl.saved > 0 ? " · saving " + fmt(bl.saved) : "") + (next ? " · add " + (next[0] - n) + " more for the " + next[0] + "-design price (" + fmt(next[1]) + ")" : "") + (n > 10 ? " · priced as " + bundleSplit(n).join(" + ") + " packs" : "");
+      root.querySelectorAll(".bundle-tiers span").forEach(function (sp) { sp.classList.toggle("on", Number(sp.dataset.n) <= n); });
+    }
     document.body.classList.toggle("has-picks", T.L.length > 0);
     root.querySelectorAll(".opt").forEach(function (o) { var i = o.querySelector("input"); o.classList.toggle("on", !!(i && i.checked)); });
   }

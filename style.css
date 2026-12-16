@@ -809,3 +809,10 @@ html[data-theme="dark"] .opt-plans .opt-price { color: #e8edf4; }
 .wipe-card:hover::after, .wipe-card:focus-visible::after { content: attr(data-hover); background-color: var(--red); }
 .wipe-card:hover { transform: none; border-color: var(--red); }
 @media (hover: none) { .wipe-card::before, .wipe-card::after { opacity: .9; } }
+.bundle-box { margin-top: 14px; border: 1.5px dashed var(--gold); border-radius: 8px; padding: 12px 14px; background: rgba(198,162,88,.07); }
+.bundle-tiers { display: flex; flex-wrap: wrap; gap: 8px; }
+.bundle-tiers span { display: flex; flex-direction: column; font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); transition: all .2s; }
+.bundle-tiers span b { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--mid); }
+.bundle-tiers span.on { border-color: var(--gold); background: var(--gold); color: #11253e; } .bundle-tiers span.on b { color: #11253e; }
+.bundle-hint { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; }
+.bundle-hint b { color: var(--red); }
