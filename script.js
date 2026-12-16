@@ -118,3 +118,17 @@
     if (e.key === "ArrowRight") show(i + 1);
   });
 })();
+
+/* Theme toggle */
+(function(){
+  const root=document.documentElement;
+  document.querySelectorAll('.theme-toggle').forEach(btn=>{
+    const sync=()=>btn.setAttribute('aria-pressed', root.dataset.theme==='dark');
+    sync();
+    btn.addEventListener('click',()=>{
+      root.dataset.theme = root.dataset.theme==='dark' ? 'light' : 'dark';
+      try{ localStorage.setItem('theme', root.dataset.theme); }catch(e){}
+      sync();
+    });
+  });
+})();
