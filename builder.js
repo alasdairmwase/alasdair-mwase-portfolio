@@ -7,48 +7,86 @@
 
   // price: number (MWK) or null = quote. from: true = "from" price. qty: allow quantity.
   var CATALOGUE = [
-    { id: "design", title: "Graphic design", sub: "Mix any designs and the bundle price applies automatically", bundleTable: true, type: "multi", items: [
-      { id: "flyer", bundle: true, name: "Flyer or poster", price: 15000, from: true, qty: true },
-      { id: "social", bundle: true, name: "Social media graphic", price: 8000, from: true, qty: true },
-      { id: "banner", bundle: true, name: "Banner design", price: 20000, from: true, qty: true },
-      { id: "bcard", bundle: true, name: "Business card", price: 15000, from: true, qty: true },
-      { id: "cv", name: "CV / resume", price: 10000 },
-      { id: "linkedin", name: "LinkedIn profile optimisation", price: 15000 }
+    { id: "social", title: "Digital marketing & social media", sub: "Grow, manage and measure your audience", type: "multi", items: [
+      { id: "sm-manage", name: "Social media account management", price: 100000, from: true, monthly: true, unit: "month" },
+      { id: "sm-content", name: "Social media content creation", price: 15000, from: true, qty: true, unit: "post" },
+      { id: "sm-strategy", name: "Social media strategy", price: 75000, from: true },
+      { id: "sm-ads", name: "Social media advertising management", price: 75000, from: true, monthly: true, unit: "month" },
+      { id: "sm-calendar", name: "Content calendar", price: 30000, from: true },
+      { id: "sm-report", name: "Performance reporting & analytics", price: 30000, from: true },
+      { id: "sm-campaign", name: "Digital marketing campaign", price: null }
     ]},
-    { id: "brand", title: "Brand identity", sub: "Look like the business you want to become", type: "multi", items: [
-      { id: "logo", name: "Logo", price: 40000, from: true },
-      { id: "guidelines", name: "Brand guidelines", price: 60000 },
-      { id: "kit", name: "Startup brand kit", price: 80000 },
-      { id: "system", name: "Brand identity system", price: 120000, from: true },
-      { id: "complete", name: "Complete brand development", price: 150000, from: true }
-    ]},
-    { id: "social", title: "Monthly social media", sub: "Consistent, branded content every month. Pick one", type: "single", monthly: true, items: [
+    { id: "packages", title: "Monthly content packages", sub: "Branded design every month at a fixed price. Pick one", type: "single", monthly: true, items: [
       { id: "starter", name: "Starter", price: 45000, desc: "8 branded designs · consistent branding · 2 revisions · 48-hour turnaround" },
       { id: "growth", name: "Growth", price: 80000, desc: "12 designs · content planning & captions · monthly creative direction · priority support", tag: "Most popular" },
       { id: "premium", name: "Premium", price: 150000, desc: "25+ designs & campaign creatives · full content planning · ongoing consultation · dedicated support" }
     ]},
-    { id: "print", title: "Print & marketing", sub: "Material people can hold", type: "multi", items: [
+    { id: "design", title: "Graphic design", sub: "Mix any designs and the bundle price applies automatically", bundleTable: true, type: "multi", items: [
+      { id: "flyer", bundle: true, name: "Flyer or poster", price: 15000, from: true, qty: true },
+      { id: "social-graphic", bundle: true, name: "Social media graphic", price: 10000, from: true, qty: true },
+      { id: "banner", bundle: true, name: "Banner design", price: 20000, from: true, qty: true },
+      { id: "bcard", bundle: true, name: "Business card", price: 20000, from: true, qty: true },
+      { id: "cv", name: "CV / resume", price: 10000 },
+      { id: "linkedin", name: "LinkedIn profile optimisation", price: 15000 },
+      { id: "promo", name: "Marketing & promotional materials", price: null }
+    ]},
+    { id: "brand", title: "Brand identity", sub: "Look like the business you want to become", type: "multi", items: [
+      { id: "logo", name: "Logo design", price: 50000, from: true },
+      { id: "guidelines", name: "Brand guidelines", price: 60000 },
+      { id: "kit", name: "Startup brand kit", price: 80000 },
+      { id: "identity", name: "Brand identity development", price: 150000, from: true }
+    ]},
+    { id: "print", title: "Print, documents & catalogues", sub: "Material people can hold, read and share", type: "multi", items: [
+      { id: "brochure", name: "Brochure or company profile", price: 50000, from: true },
+      { id: "catalogue", name: "Product catalogue", price: 50000, from: true },
       { id: "menu", name: "Menu", price: 25000, from: true },
       { id: "labels", name: "Product labels", price: 35000, from: true },
-      { id: "brochure", name: "Brochure", price: 40000, from: true },
-      { id: "profile", name: "Company profile", price: 100000, from: true },
-      { id: "magazine", name: "Magazine design", price: null }
-    ]},
-    { id: "digital", title: "Digital & documents", sub: "Decks, reports and content that gets read", type: "multi", items: [
       { id: "report", name: "Report design", price: 30000, from: true },
       { id: "carousel", name: "Carousel", price: 30000, from: true, qty: true },
       { id: "infographic", name: "Proposal or infographic", price: 35000, from: true },
-      { id: "video", name: "Video ad creative", price: 45000, from: true },
       { id: "deck", name: "Pitch deck", price: 50000, from: true },
-      { id: "research", name: "Research assistance", price: null }
+      { id: "video", name: "Video ad creative", price: 45000, from: true }
     ]},
-    { id: "photo", title: "Photography & marketing support", sub: "Quoted to your brief", type: "multi", items: [
+    { id: "setup", title: "Small business digital setup", sub: "Get found, get paid, get online. Pick a package", type: "single", items: [
+      { id: "ds-starter", name: "Starter setup", price: 75000, desc: "Google Business Profile + WhatsApp Business" },
+      { id: "ds-business", name: "Business setup", price: 200000, desc: "Starter + digital catalogue + one-page website", tag: "Best value" },
+      { id: "ds-pro", name: "Professional setup", price: 400000, desc: "Multi-page website + full digital setup + basic training" }
+    ]},
+    { id: "setup-extra", title: "Digital setup, à la carte", sub: "Ranges depend on size and content", type: "multi", items: [
+      { id: "gbp", name: "Google Business Profile setup", price: 40000, max: 75000 },
+      { id: "wab", name: "WhatsApp Business setup", price: 35000, max: 60000 },
+      { id: "dcat", name: "Digital product catalogue", price: 40000, max: 80000 },
+      { id: "web1", name: "One-page business website", price: 150000, max: 250000 },
+      { id: "webm", name: "Multi-page business website", price: 300000, max: 500000 },
+      { id: "momo", name: "Mobile money onboarding guidance", price: 30000, max: 60000 },
+      { id: "webmaint", name: "Website maintenance", price: 25000, max: 50000, monthly: true, unit: "month" },
+      { id: "dsupport", name: "Digital business support", price: 50000, max: 100000, monthly: true, unit: "month" }
+    ]},
+    { id: "academic", title: "Academic support & research assistance", sub: "For students, researchers and postgraduates", type: "multi", items: [
+      { id: "ac-edit", name: "Thesis / dissertation chapter editing", price: 40000, qty: true, unit: "chapter" },
+      { id: "ac-proof", name: "Academic proofreading", price: 20000, from: true, qty: true, unit: "chapter" },
+      { id: "ac-format", name: "Thesis formatting", price: 20000, from: true },
+      { id: "ac-ref", name: "Referencing & citation correction", price: 25000, from: true, qty: true, unit: "chapter" },
+      { id: "ac-proposal", name: "Research proposal review", price: 50000, from: true },
+      { id: "ac-quest", name: "Questionnaire design & review", price: 40000, from: true },
+      { id: "ac-data", name: "Data entry & cleaning", price: 30000, from: true },
+      { id: "ac-coach", name: "Research coaching", price: 15000, max: 25000, qty: true, unit: "hour" }
+    ]},
+    { id: "meal", title: "MEAL, monitoring & research consultancy", sub: "For NGOs, projects and institutions. Large assignments quoted by scope, location and duration", type: "multi", items: [
+      { id: "me-survey", name: "Baseline & endline survey support", price: 350000, from: true },
+      { id: "me-field", name: "Household & community data collection", price: 25000, from: true, qty: true, unit: "field day" },
+      { id: "me-tools", name: "Research tool & questionnaire development", price: 75000, from: true },
+      { id: "me-data", name: "Data entry & cleaning (project scale)", price: 75000, from: true },
+      { id: "me-analysis", name: "Basic data analysis", price: 100000, from: true },
+      { id: "me-framework", name: "Monitoring framework / logframe", price: 100000, from: true },
+      { id: "me-report", name: "MEAL report writing & editing", price: 150000, from: true },
+      { id: "me-research", name: "Research report preparation", price: 200000, from: true },
+      { id: "me-present", name: "Research findings presentation", price: 200000, from: true }
+    ]},
+    { id: "photo", title: "Photography", sub: "Shot by BlackHOMIES and quoted to your brief", type: "multi", items: [
       { id: "photo-product", name: "Product photography", price: null },
       { id: "photo-event", name: "Event photography", price: null },
-      { id: "photo-portrait", name: "Portraits & team photos", price: null },
-      { id: "mk-research", name: "Market research", price: null },
-      { id: "mk-plan", name: "Communication / marketing plan", price: null },
-      { id: "mk-campaign", name: "Campaign coordination", price: null }
+      { id: "photo-portrait", name: "Portraits & team photos", price: null }
     ]},
     { id: "partner", title: "Strategic partnerships", sub: "For businesses, NGOs, universities and government. Pick one", type: "single", monthly: true, items: [
       { id: "p-essential", name: "Essential Partner", price: 100000, desc: "Unlimited consultations & monthly planning · 10 designs · priority turnaround · direct WhatsApp support" },
@@ -70,7 +108,7 @@
       { id: "express", name: "Express · same day", pct: 40 }
     ]}
   ];
-  var ANCHOR = { design: "cat-design", brand: "cat-brand", social: "cat-social", photo: "cat-photo", partner: "cat-partner" };
+  var ANCHOR = { social: "cat-social", design: "cat-design", brand: "cat-brand", setup: "cat-setup", academic: "cat-academic", meal: "cat-meal", photo: "cat-photo", partner: "cat-partner" };
 
   var PACKS = [[1, 15000], [2, 28000], [3, 40000], [5, 60000], [10, 110000]];
   function bundlePrice(n) { // cheapest mix of packs covering exactly n designs
@@ -92,8 +130,9 @@
   CATALOGUE.forEach(function (cat, ci) {
     html += '<section class="cat" id="' + (ANCHOR[cat.id] || "cat-" + cat.id) + '"><div class="cat-head"><span class="cat-no">' + String(ci + 1).padStart(2, "0") + '</span><div><h2>' + cat.title + '</h2><p>' + cat.sub + '</p></div></div><div class="opt-grid' + (cat.type === "single" && cat.items[0].desc ? " opt-plans" : "") + '">';
     cat.items.forEach(function (it) {
+      var unit = it.unit || ((cat.monthly || it.monthly) ? "month" : "");
       var price = it.pct !== undefined ? (it.pct ? "+" + it.pct + "%" : "Included")
-        : it.price === null ? "Quote" : (it.from ? "from " : "") + it.price.toLocaleString("en-US") + (cat.monthly ? "<small>/month</small>" : "");
+        : it.price === null ? "Quote" : (it.max ? it.price.toLocaleString("en-US") + "–" + it.max.toLocaleString("en-US") : (it.from ? "from " : "") + it.price.toLocaleString("en-US")) + (unit ? "<small>/" + unit + "</small>" : "");
       var input = cat.type === "single" ? '<input type="radio" name="' + cat.id + '" value="' + it.id + '"' + (state.single[cat.id] === it.id ? " checked" : "") + '>' : '<input type="checkbox" value="' + it.id + '">';
       html += '<label class="opt" data-cat="' + cat.id + '" data-id="' + it.id + '">' + input +
         (it.tag ? '<em class="opt-tag">' + it.tag + '</em>' : "") +
@@ -148,14 +187,15 @@
     Object.keys(state.picked).forEach(function (k) {
       var p = k.split(":"), f = find(p[0], p[1]), n = state.picked[k];
       if (f.it.bundle) { bNames.push(f.it.name + (n > 1 ? " ×" + n : "")); bCount += n; bIndiv += f.it.price * n; return; }
-      out.push({ name: f.it.name + (n > 1 ? " ×" + n : ""), price: f.it.price === null ? null : f.it.price * n, from: f.it.from, monthly: false });
+      var u = f.it.unit && f.it.unit !== "month" ? " (" + n + " " + f.it.unit + (n > 1 ? "s" : "") + ")" : (n > 1 ? " ×" + n : "");
+      out.push({ name: f.it.name + u, price: f.it.price === null ? null : f.it.price * n, from: f.it.from || !!f.it.max, monthly: !!f.it.monthly });
     });
     if (bCount) {
       var bp = bundlePrice(bCount), use = Math.min(bp, bIndiv), saved = bIndiv - use;
       out.unshift({ name: (bCount > 1 ? "Design bundle: " + bCount + " designs" : "1 design") + " (" + bNames.join(", ") + ")" + (saved > 0 ? " — you save " + fmt(saved) : ""), price: use, from: true, monthly: false, bundle: true, count: bCount, saved: saved });
     }
-    ["social", "partner"].forEach(function (c) {
-      if (state.single[c]) { var f = find(c, state.single[c]); out.push({ name: (c === "social" ? "Social media — " : "") + f.it.name + " package", price: f.it.price, monthly: true }); }
+    ["packages", "partner", "setup"].forEach(function (c) {
+      if (state.single[c]) { var f = find(c, state.single[c]); out.push({ name: (c === "packages" ? "Content package — " : "") + f.it.name + (c === "setup" ? " (digital setup)" : " package"), price: f.it.price, monthly: c !== "setup" }); }
     });
     return out;
   }

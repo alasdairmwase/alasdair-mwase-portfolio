@@ -130,3 +130,24 @@
     });
   });
 })();
+
+/* Instagram-style carousels (BlackHOMIES feed) */
+(function(){
+  document.querySelectorAll('.ig-post').forEach(function(post){
+    var track=post.querySelector('.ig-track'); if(!track) return;
+    var slides=track.children, n=slides.length, count=post.querySelector('.ig-count'), dots=post.querySelectorAll('.ig-dots i');
+    var prev=post.querySelector('.ig-prev'), next=post.querySelector('.ig-next');
+    function idx(){ return Math.round(track.scrollLeft/track.clientWidth); }
+    function sync(){ var i=idx(); if(count) count.textContent=(i+1)+'/'+n; dots.forEach(function(d,k){ d.classList.toggle('on', k===Math.min(i,dots.length-1)); }); if(prev) prev.hidden=i===0; if(next) next.hidden=i>=n-1; }
+    function go(d){ track.scrollTo({left:(idx()+d)*track.clientWidth, behavior:'smooth'}); }
+    if(prev) prev.addEventListener('click',function(){go(-1);}); if(next) next.addEventListener('click',function(){go(1);});
+    var t; track.addEventListener('scroll',function(){ clearTimeout(t); t=setTimeout(sync,60); },{passive:true});
+    sync();
+  });
+  var bar=document.querySelector('.ig-filters');
+  if(bar) bar.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    bar.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b);});
+    var y=b.dataset.yr; document.querySelectorAll('.ig-post').forEach(function(p){ p.hidden = y!=='all' && p.dataset.yr!==y; });
+  });
+})();
