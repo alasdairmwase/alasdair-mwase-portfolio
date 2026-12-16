@@ -368,13 +368,26 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   .photo-strip .photo-frame:nth-child(even) { margin-top: 24px; }
   .intro-side .photo-frame { max-width: none; }
 }
-.photo-set { margin-top: 84px; }
-.photo-set-head { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; flex-wrap: wrap; border-bottom: 2px solid var(--navy); padding-bottom: 12px; }
-.photo-set-head h3 { margin: 0; font-size: clamp(26px, 3.4vw, 40px); letter-spacing: -.03em; }
-.photo-set-head span { font-size: 10px; letter-spacing: .14em; font-weight: 600; color: var(--blue); }
-.gallery-item { background: var(--soft); }
-.photo-set:nth-of-type(odd) .photo-set-head { border-bottom-color: var(--red); }
-.photo-set .gallery { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-.photo-set .gallery-item { margin: 0; aspect-ratio: 4 / 5; }
-.photo-set .gallery-item img { height: 100%; object-fit: cover; }
-@media (max-width: 760px) { .photo-set .gallery { grid-template-columns: 1fr 1fr; gap: 8px; } .photo-set { margin-top: 56px; } }
+/* Bio photos */
+.bio-collage { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+.bio-collage .bio-main { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+.bio-collage .bio-small { aspect-ratio: 4 / 5; }
+.bio-pair { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 14px; align-items: end; margin: 26px 0 40px; }
+.bio-pair .photo-frame { aspect-ratio: 4 / 5; }
+.bio-caption { margin: 0; font-size: 14px; line-height: 1.6; color: #3d4f66; border-left: 3px solid var(--red); padding-left: 14px; }
+.tools-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 6%; align-items: start; }
+.bio-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 30px; }
+.bio-duo .photo-frame { aspect-ratio: 3 / 4; }
+.bio-duo .photo-frame:nth-child(2) { margin-top: 40px; }
+/* Landscape card backgrounds */
+.practice-art.has-bg { background-image: linear-gradient(180deg, rgba(17,37,62,.25), rgba(17,37,62,.78)), var(--bg); background-size: cover; background-position: center; color: #fff; }
+.practice-art.has-bg small { color: #fff; }
+.practice-art.has-bg.art-grid .grid-mark { -webkit-text-stroke-color: #fff; }
+.practice-art.has-bg.art-photo::before, .practice-art.has-bg.art-photo::after { border-color: rgba(255,255,255,.55); }
+.practice-art.has-bg.art-grid small { background: var(--red); }
+.statement.has-bg { background-image: linear-gradient(rgba(17,37,62,.86), rgba(17,37,62,.9)), var(--bg); background-size: cover; background-position: center; }
+@media (max-width: 760px) {
+  .bio-pair { grid-template-columns: 1fr 1fr; }
+  .bio-caption { grid-column: 1 / -1; }
+  .tools-layout { grid-template-columns: 1fr; }
+}
