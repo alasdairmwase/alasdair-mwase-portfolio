@@ -119,16 +119,14 @@
   });
 })();
 
-/* Theme toggle */
+/* Theme toggle (sun/moon switch) */
 (function(){
   const root=document.documentElement;
-  document.querySelectorAll('.theme-toggle').forEach(btn=>{
-    const sync=()=>btn.setAttribute('aria-pressed', root.dataset.theme==='dark');
-    sync();
-    btn.addEventListener('click',()=>{
-      root.dataset.theme = root.dataset.theme==='dark' ? 'light' : 'dark';
+  document.querySelectorAll('.theme-switch__checkbox').forEach(cb=>{
+    cb.checked = root.dataset.theme==='dark';
+    cb.addEventListener('change',()=>{
+      root.dataset.theme = cb.checked ? 'dark' : 'light';
       try{ localStorage.setItem('theme', root.dataset.theme); }catch(e){}
-      sync();
     });
   });
 })();
