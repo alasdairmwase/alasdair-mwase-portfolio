@@ -270,7 +270,7 @@
     var d = data(); if (d._honey) return; if (!valid(d)) return;
     var txt = message(d);
     window.open(waUrl(txt), "_blank", "noopener"); // must happen inside the click
-    var btn = $("sendBtn"); btn.disabled = true; btn.querySelector("span").textContent = "Sending…";
+    var btn = $("sendBtn"); btn.disabled = true; btn.classList.add("is-sending"); btn.querySelector(".send-label").textContent = "Sending…";
     var payload = { _subject: "New service request — " + d.name + (d.business ? " (" + d.business + ")" : ""), _template: "box", _captcha: "false",
       Name: d.name, Business: d.business || "-", Phone: d.phone || "-", Email: d.email || "-", "Needed by": d.deadline || "-", Request: txt.replace(/\*/g, "") };
     if (d.email) payload._replyto = d.email;
@@ -283,7 +283,7 @@
       })
       .catch(function () { done("WhatsApp is open with your message — tap send there. (Email didn't go through; use “Email only” to send it by email.)"); });
   });
-  function done(msg) { var b = $("sendBtn"); b.disabled = false; b.querySelector("span").textContent = "Send to Ronn"; var ok = $("sentOk"); ok.textContent = msg; ok.hidden = false; }
+  function done(msg) { var b = $("sendBtn"); b.disabled = false; b.classList.remove("is-sending"); b.querySelector(".send-label").textContent = "Send to Ronn"; var ok = $("sentOk"); ok.textContent = msg; ok.hidden = false; }
 
   $("waOnly").addEventListener("click", function (e) { e.preventDefault(); var d = data(); if (valid(d)) window.open(waUrl(message(d)), "_blank", "noopener"); });
   $("mailOnly").addEventListener("click", function (e) { e.preventDefault(); var d = data(); if (valid(d)) location.href = mailUrl(d, message(d)); });

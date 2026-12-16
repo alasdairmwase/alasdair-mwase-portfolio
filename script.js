@@ -151,3 +151,19 @@
     var y=b.dataset.yr; document.querySelectorAll('.ig-post').forEach(function(p){ p.hidden = y!=='all' && p.dataset.yr!==y; });
   });
 })();
+
+/* Segmented filter tabs — sliding pill (pattern from Uiverse.io by Yaya12085, MIT) */
+(function () {
+  document.querySelectorAll(".filters, .ig-filters").forEach(function (bar) {
+    bar.classList.add("seg");
+    var pill = document.createElement("span"); pill.className = "seg-pill"; pill.setAttribute("aria-hidden", "true"); bar.prepend(pill);
+    function move() {
+      var a = bar.querySelector(".filter-button.active") || bar.querySelector(".filter-button"); if (!a) return;
+      pill.style.width = a.offsetWidth + "px"; pill.style.height = a.offsetHeight + "px";
+      pill.style.transform = "translate(" + a.offsetLeft + "px," + a.offsetTop + "px)";
+    }
+    new MutationObserver(move).observe(bar, { subtree: true, attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("resize", move); if (document.fonts) document.fonts.ready.then(move); move();
+    requestAnimationFrame(function () { bar.classList.add("seg-ready"); });
+  });
+})();

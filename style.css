@@ -864,3 +864,79 @@ html[data-theme="dark"] .ig-track .ig-slide { background-color: #0b1626; }
 .offer-price { font-size: 13px; font-weight: 600; color: var(--blue); white-space: nowrap; }
 .offer-go { color: var(--red); font-size: 18px; }
 @media (max-width: 640px) { .offer-row { grid-template-columns: 34px 1fr 24px; } .offer-price { grid-column: 2; } .offer-go { grid-row: 1; grid-column: 3; } }
+
+/* =====================================================================
+   Interactive components adapted from Uiverse.io (MIT licence)
+   ===================================================================== */
+
+/* --- CTA swipe button — from Uiverse.io by xantha01 (fresh-earwig-7) --- */
+.button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0; min-width: 230px; min-height: 52px; padding: 0 22px 0 64px; border-radius: 60px; border: 1px solid currentColor; overflow: hidden; transition: padding .35s ease, color .35s ease, background .35s ease, transform .25s; color: var(--navy); background: transparent; }
+.button .swipe-text { position: relative; z-index: 1; white-space: nowrap; }
+.button .swipe-dot { position: absolute; left: 5px; top: 50%; width: 42px; height: 42px; margin-top: -21px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; transition: left .35s ease, background .35s ease, color .35s ease; }
+.button:hover, .button:focus-visible { padding: 0 64px 0 22px; transform: none; background: transparent; }
+.button:hover .swipe-dot, .button:focus-visible .swipe-dot { left: calc(100% - 47px); }
+.button:active { transform: scale(.97); }
+.button-dark, .button-dark:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.button-dark .swipe-dot { background: #fff; color: var(--red); }
+.button-dark:hover .swipe-dot { background: var(--navy); color: #fff; }
+.button-light, .button-light:hover { color: #fff; border-color: rgba(255,255,255,.75); background: rgba(17,37,62,.18); }
+.button-light .swipe-dot { background: var(--gold); color: var(--navy); }
+.button-light:hover { background: rgba(17,37,62,.45); }
+html[data-theme="dark"] .button:not(.button-dark):not(.button-light) { color: #e8edf4; }
+html[data-theme="dark"] .button:not(.button-dark):not(.button-light) .swipe-dot { background: var(--gold); color: #0b1626; }
+html[data-theme="dark"] .button-dark:hover { background: var(--red); color: #fff; }
+html[data-theme="dark"] .button-light:hover { background: rgba(17,37,62,.45); color: #fff; }
+
+/* --- Send button — from Uiverse.io by adamgiebl (smart-moth-68) --- */
+.send-btn { overflow: hidden; }
+.send-row { display: flex; align-items: center; justify-content: center; }
+.send-plane { display: block; }
+.send-plane svg { display: block; transform-origin: center; transition: transform .3s ease-in-out; }
+.send-label { display: block; margin-left: .35em; transition: transform .3s ease-in-out; }
+.send-btn:hover .send-plane, .send-btn:focus-visible .send-plane { animation: sendFly 0.6s ease-in-out infinite alternate; }
+.send-btn:hover .send-plane svg, .send-btn:focus-visible .send-plane svg { transform: translateX(1.4em) rotate(45deg) scale(1.1); }
+.send-btn:hover .send-label, .send-btn:focus-visible .send-label { transform: translateX(16em); }
+.send-btn:active { transform: scale(.96); }
+.send-btn.is-sending .send-plane svg { animation: sendAway 1.1s ease-in infinite; }
+.send-btn.is-sending .send-label { transform: none; }
+@keyframes sendFly { from { transform: translateY(.1em); } to { transform: translateY(-.1em); } }
+@keyframes sendAway { 0% { transform: translate(0,0) rotate(45deg); opacity: 1; } 70% { transform: translate(3em,-1.6em) rotate(45deg) scale(.6); opacity: 0; } 71% { transform: translate(-2em,1em) rotate(45deg); opacity: 0; } 100% { transform: translate(0,0) rotate(45deg); opacity: 1; } }
+.send-inline { flex-direction: row; align-self: flex-start; margin-top: 24px; padding: 14px 30px; font-size: 17px; border-radius: 60px; min-width: 220px; }
+.send-inline .send-label { text-transform: none; }
+
+/* --- Floating label inputs — from Uiverse.io by Maximinodotpy (thin-sheep-13) --- */
+.float { position: relative; margin: 8px 0 4px; --float-bg: #fff; }
+.contact-form .float { --float-bg: #e6e6e1; margin-top: 14px; }
+.float input, .float textarea, .contact-form .float input, .contact-form .float textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; font-weight: 400; color: var(--navy); background: transparent; border: 1.5px solid #c8ccd2; border-radius: 12px; padding: 13px 14px; outline: none; box-shadow: none; transition: border-color .25s, box-shadow .25s; resize: vertical; }
+.float label, .contact-form .float label { position: absolute; left: 0; top: 0; margin: 0 0 0 .55em; padding: 13px 6px; font-family: var(--font); font-size: 13.5px; font-weight: 500; letter-spacing: .01em; color: #6b7480; pointer-events: none; transition: all .25s ease; line-height: 1.2; }
+.float :is(input:focus, textarea:focus, input:not(:placeholder-shown), textarea:not(:placeholder-shown)) ~ label, .float-fixed label { transform: translateY(-50%) scale(.86); transform-origin: left center; padding: 2px 7px; margin-left: .75em; background: var(--float-bg); color: var(--blue); border-radius: 6px; }
+.float :is(input:focus, textarea:focus) { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(85,122,167,.18); }
+.float :is(input:focus, textarea:focus) ~ label { color: var(--red); }
+.sum-row .float { margin: 8px 0 4px; }
+html[data-theme="dark"] .float { --float-bg: rgb(15, 29, 49); }
+html[data-theme="dark"] .contact-form .float { --float-bg: #15263d; }
+html[data-theme="dark"] .float input, html[data-theme="dark"] .float textarea { color: #e8edf4; border-color: #3d5270; }
+html[data-theme="dark"] .float label { color: #9fb0c4; }
+html[data-theme="dark"] .float :is(input:focus, input:not(:placeholder-shown), textarea:focus, textarea:not(:placeholder-shown)) ~ label, html[data-theme="dark"] .float-fixed label { color: var(--gold); }
+html[data-theme="dark"] .float input[type="date"] { color-scheme: dark; }
+
+/* --- Segmented filter tabs — from Uiverse.io by Yaya12085 (rude-mouse-79), sliding pill added --- */
+.filters.seg, .ig-filters.seg { position: relative; display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; border-radius: 12px; background: #eef1f5; box-shadow: 0 0 0 1px rgba(17,37,62,.06); }
+.seg .filter-button, .seg .filter-button:hover, .seg .filter-button.active { position: relative; z-index: 1; border: 0; border-radius: 9px; background: transparent; color: var(--navy); padding: 9px 14px; transition: color .25s; }
+.seg .filter-button:hover { color: var(--red); }
+.seg .filter-button.active { color: var(--navy); font-weight: 700; }
+.seg-pill { position: absolute; top: 0; left: 0; z-index: 0; border-radius: 9px; background: #fff; box-shadow: 0 2px 8px rgba(17,37,62,.14); pointer-events: none; }
+.seg-ready .seg-pill { transition: transform .35s cubic-bezier(.4,0,.2,1), width .35s cubic-bezier(.4,0,.2,1), height .35s; }
+.seg .filter-button small { opacity: .55; }
+html[data-theme="dark"] .filters.seg, html[data-theme="dark"] .ig-filters.seg { background: #13233a; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+html[data-theme="dark"] .seg .filter-button, html[data-theme="dark"] .seg .filter-button.active, html[data-theme="dark"] .seg .filter-button:hover { background: transparent; color: #e8edf4; }
+html[data-theme="dark"] .seg .filter-button.active { color: #0b1626; }
+html[data-theme="dark"] .seg-pill { background: var(--gold); }
+
+/* --- Builder checkmark — from Uiverse.io by mobinkakei (sour-lionfish-18) --- */
+.opt-tick { font-size: 0; color: transparent; border-radius: 7px; overflow: hidden; background: transparent; transition: background-color .4s, border-color .4s; }
+.opt-tick::after { content: ""; position: absolute; width: 4px; height: 8px; border-right: 2.5px solid #fff; border-bottom: 2.5px solid #fff; top: 44%; left: 50%; transform: translate(-50%, -50%) rotateZ(40deg) scale(10); opacity: 0; transition: all .4s; }
+.opt.on .opt-tick { background: var(--red); border-color: var(--red); color: transparent; }
+.opt.on .opt-tick::after { opacity: 1; transform: translate(-50%, -50%) rotateZ(40deg) scale(1); }
+.opt:hover:not(.on) .opt-tick { border-color: var(--red); }
+.sum-form .float label, .float label { display: block; width: auto; min-width: 0; right: auto; flex-direction: row; }
